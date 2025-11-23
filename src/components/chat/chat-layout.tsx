@@ -37,7 +37,7 @@ export function ChatLayout() {
   };
   
   return (
-    <div className="w-full h-full max-h-screen z-0">
+    <div className="w-full h-full max-h-screen z-10 md:h-[calc(100vh-4rem)] md:max-w-6xl rounded-xl border-2 border-white/20 overflow-hidden shadow-2xl">
       <SidebarProvider>
         <Sidebar className="max-w-sm" collapsible="icon">
           <ChatList
@@ -55,7 +55,7 @@ export function ChatLayout() {
               onSendMessage={handleSendMessage}
             />
           ) : (
-            <div className="flex h-full items-center justify-center bg-background/80 backdrop-blur-xl">
+            <div className="flex h-full items-center justify-center bg-zinc-900/40 backdrop-blur-lg">
               <p className="text-muted-foreground">Select a chat to start messaging</p>
             </div>
           )}

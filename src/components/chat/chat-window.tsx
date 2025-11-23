@@ -19,15 +19,15 @@ export function ChatWindow({ chat, loggedInUser, onSendMessage }: ChatWindowProp
 
   if (!otherUser) {
     return (
-      <div className="flex h-full items-center justify-center bg-background/80 backdrop-blur-xl">
+      <div className="flex h-full items-center justify-center bg-zinc-900/40 backdrop-blur-lg">
         <p className="text-muted-foreground">Chat partner not found.</p>
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col h-full bg-background/10">
-      <header className="flex items-center justify-between p-2 border-b bg-background/80 backdrop-blur-xl shrink-0">
+    <div className="flex flex-col h-full bg-zinc-900/40 backdrop-blur-lg">
+      <header className="flex items-center justify-between p-2 border-b border-white/10 shrink-0">
         <div className="flex items-center gap-2">
           <SidebarTrigger className="md:hidden" />
           <Avatar>
@@ -56,7 +56,7 @@ export function ChatWindow({ chat, loggedInUser, onSendMessage }: ChatWindowProp
       <div className="flex-1 overflow-y-auto">
         <MessageList messages={chat.messages} loggedInUser={loggedInUser} />
       </div>
-      <footer className="p-4 bg-background/80 backdrop-blur-xl border-t shrink-0">
+      <footer className="p-4 border-t border-white/10 shrink-0">
         <MessageInput onSendMessage={onSendMessage} />
       </footer>
     </div>

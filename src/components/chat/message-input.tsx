@@ -57,7 +57,7 @@ export function MessageInput({ onSendMessage }: MessageInputProps) {
               <FormControl>
                 <Textarea
                   placeholder="Type a message..."
-                  className="pr-20 resize-none"
+                  className="pr-20 resize-none bg-zinc-800/60 border-white/20"
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' && !e.shiftKey) {
                       e.preventDefault();
@@ -99,7 +99,7 @@ export function MessageInput({ onSendMessage }: MessageInputProps) {
             </FormItem>
           )}
         />
-        <Button type="submit" size="icon" className="rounded-full shrink-0">
+        <Button type="submit" size="icon" className="rounded-full shrink-0 bg-white text-black hover:bg-gray-200">
           <Send className="h-5 w-5" />
           <span className="sr-only">Send message</span>
         </Button>

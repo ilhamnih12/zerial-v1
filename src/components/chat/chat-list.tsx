@@ -40,8 +40,8 @@ export function ChatList({ chats, selectedChat, onSelectChat, loggedInUser }: Ch
   }, []);
 
   return (
-    <div className="h-full bg-background/80 backdrop-blur-xl border-r">
-      <SidebarHeader className="border-b">
+    <div className="h-full bg-zinc-900/40 backdrop-blur-lg border-r border-white/10">
+      <SidebarHeader className="border-b border-white/10">
         <div className="flex items-center gap-2 p-2">
             <Avatar>
                 <AvatarImage src={loggedInUser.avatar} alt={loggedInUser.name} />
@@ -54,7 +54,7 @@ export function ChatList({ chats, selectedChat, onSelectChat, loggedInUser }: Ch
         </div>
         <div className="relative">
           <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-          <SidebarInput placeholder="Search chats..." className="pl-8" />
+          <SidebarInput placeholder="Search chats..." className="pl-8 bg-zinc-800/60 border-white/20" />
         </div>
       </SidebarHeader>
       <SidebarContent>

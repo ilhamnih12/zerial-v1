@@ -47,8 +47,8 @@ export function MessageList({ messages, loggedInUser }: MessageListProps) {
                     className={cn(
                     "max-w-xs md:max-w-md lg:max-w-lg p-3 rounded-lg text-sm",
                     isSender
-                        ? "bg-primary text-primary-foreground rounded-br-none"
-                        : "bg-card text-card-foreground rounded-bl-none"
+                        ? "bg-white text-black rounded-br-none"
+                        : "bg-zinc-800 text-white rounded-bl-none"
                     )}
                 >
                     <p>{message.text}</p>
