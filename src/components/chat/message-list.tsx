@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Message, User } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { format } from 'date-fns';
 
 interface MessageListProps {
@@ -13,6 +13,11 @@ interface MessageListProps {
 
 export function MessageList({ messages, loggedInUser }: MessageListProps) {
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -52,10 +57,12 @@ export function MessageList({ messages, loggedInUser }: MessageListProps) {
                 >
                     <p>{message.text}</p>
                 </div>
-                <div className="invisible group-hover:visible text-xs text-muted-foreground absolute p-1 whitespace-nowrap
-                 top-1/2 -translate-y-1/2" style={isSender ? { right: '105%' } : { left: '105%' }}>
-                    {format(message.timestamp, 'p')}
-                </div>
+                {isClient && (
+                  <div className="invisible group-hover:visible text-xs text-muted-foreground absolute p-1 whitespace-nowrap
+                  top-1/2 -translate-y-1/2" style={isSender ? { right: '105%' } : { left: '105%' }}>
+                      {format(message.timestamp, 'p')}
+                  </div>
+                )}
             </div>
             
             {isSender && (
