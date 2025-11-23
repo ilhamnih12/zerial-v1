@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/sidebar";
 import { Search } from "lucide-react";
 import { format, isToday, isYesterday } from "date-fns";
+import { useState, useEffect } from "react";
 
 interface ChatListProps {
   chats: Chat[];
@@ -32,6 +33,12 @@ const formatTimestamp = (timestamp: number) => {
 };
 
 export function ChatList({ chats, selectedChat, onSelectChat, loggedInUser }: ChatListProps) {
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
   return (
     <div className="h-full bg-background/80 backdrop-blur-xl border-r">
       <SidebarHeader className="border-b">
@@ -71,7 +78,7 @@ export function ChatList({ chats, selectedChat, onSelectChat, loggedInUser }: Ch
                     <span className="font-medium truncate">{otherUser.name}</span>
                     <span className="text-xs text-muted-foreground truncate">{lastMessage?.text}</span>
                   </div>
-                  {lastMessage && (
+                  {lastMessage && isClient && (
                      <span className="text-xs text-muted-foreground ml-auto whitespace-nowrap">
                         {formatTimestamp(lastMessage.timestamp)}
                      </span>
