@@ -36,7 +36,6 @@ export function MessageList({ messages, loggedInUser }: MessageListProps) {
               <div className="w-8 shrink-0">
                 {showAvatar && (
                   <Avatar className="h-8 w-8">
-                    <AvatarImage src={message.sender.avatar} alt={message.sender.name} />
                     <AvatarFallback>{message.sender.name.charAt(0)}</AvatarFallback>
                   </Avatar>
                 )}
@@ -63,7 +62,6 @@ export function MessageList({ messages, loggedInUser }: MessageListProps) {
               <div className="w-8 shrink-0">
                  {showAvatar && (
                     <Avatar className="h-8 w-8">
-                        <AvatarImage src={message.sender.avatar} alt={message.sender.name} />
                         <AvatarFallback>{message.sender.name.charAt(0)}</AvatarFallback>
                     </Avatar>
                 )}

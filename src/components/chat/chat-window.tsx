@@ -31,7 +31,6 @@ export function ChatWindow({ chat, loggedInUser, onSendMessage }: ChatWindowProp
         <div className="flex items-center gap-2">
           <SidebarTrigger className="md:hidden" />
           <Avatar>
-            <AvatarImage src={otherUser.avatar} alt={otherUser.name} />
             <AvatarFallback>{otherUser.name.charAt(0)}</AvatarFallback>
           </Avatar>
           <div>

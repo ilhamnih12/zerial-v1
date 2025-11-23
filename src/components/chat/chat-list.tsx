@@ -44,7 +44,6 @@ export function ChatList({ chats, selectedChat, onSelectChat, loggedInUser }: Ch
       <SidebarHeader className="border-b border-white/10">
         <div className="flex items-center gap-2 p-2">
             <Avatar>
-                <AvatarImage src={loggedInUser.avatar} alt={loggedInUser.name} />
                 <AvatarFallback>{loggedInUser.name.charAt(0)}</AvatarFallback>
             </Avatar>
             <div className="flex flex-col">
@@ -71,7 +70,6 @@ export function ChatList({ chats, selectedChat, onSelectChat, loggedInUser }: Ch
                   className="w-full h-auto p-2 justify-start"
                 >
                   <Avatar className="h-10 w-10">
-                    <AvatarImage src={otherUser.avatar} alt={otherUser.name} />
                     <AvatarFallback>{otherUser.name.charAt(0)}</AvatarFallback>
                   </Avatar>
                   <div className="flex flex-col items-start text-left overflow-hidden">
